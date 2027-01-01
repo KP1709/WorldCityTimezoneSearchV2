@@ -15,21 +15,14 @@ export const useSearchCity = ({ debouncedQuery }: UseSearchCityOptions) => {
 
     const { data: results, isError, isFetching } = useQuery({
         queryKey: ["searchCities", query],
-        queryFn: async ({ signal }) => {
-            const apiKey = import.meta.env.VITE_GEOAPI_KEY;
-            if (!apiKey) throw new Error("Missing VITE_GEOAPI_KEY");
-
+        queryFn: async () => {
             const params = new URLSearchParams({
                 text: query,
                 type: "city",
                 format: "json",
                 limit: "5",
-                apiKey,
             });
-            const response = await fetch(
-                `https://api.geoapify.com/v1/geocode/autocomplete?${params.toString()}`,
-                { signal }
-            );
+            const response = await fetch(`/.netlify/functions/autocomplete?${params.toString()}`);
             if (!response.ok) throw new Error("Unable to search cities");
 
             const data = await response.json() as GeoapifyResponse;
