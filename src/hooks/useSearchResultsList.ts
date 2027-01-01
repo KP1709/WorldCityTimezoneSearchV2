@@ -16,8 +16,6 @@ export const useSearchResultsList = ({ query, items, maxVisibleItems = 5 }: UseS
         return items.slice(0, maxVisibleItems);
     }, [items, maxVisibleItems, query]);
 
-    const hasMoreResults = items.length > maxVisibleItems;
-
     const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
         if (!isOpen || filteredResults.length === 0) return;
 
@@ -54,7 +52,6 @@ export const useSearchResultsList = ({ query, items, maxVisibleItems = 5 }: UseS
 
     return {
         filteredResults,
-        hasMoreResults,
         highlightedIndex,
         isOpen,
         setHighlightedIndex,

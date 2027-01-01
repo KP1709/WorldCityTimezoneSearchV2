@@ -7,18 +7,17 @@ import { useSearchCity } from "@/hooks/useSearchCity";
 import { useSearchResultsList } from "@/hooks/useSearchResultsList";
 import { Search, X } from "lucide-react";
 
-const NO_SEARCH_ITEMS_SHOWN = 5;
+const NO_SEARCH_ITEMS_SHOWN = 20;
 
 const SearchBar = () => {
     const [query, setQuery] = useState("");
     const containerRef = useRef<HTMLDivElement>(null);
-    const { setSelectedCity, setSelectedCityGrouped, setHasMultipleCities, setHasManyResults, setCityName } = useMapStore();
+    const { setSelectedCity, setSelectedCityGrouped, setHasMultipleCities } = useMapStore();
 
     const debouncedQuery = useDebounce(query, 200);
     const { isError, isLoading, results } = useSearchCity({ debouncedQuery });
     const {
         filteredResults,
-        hasMoreResults,
         highlightedIndex,
         isOpen,
         setHighlightedIndex,
@@ -30,10 +29,6 @@ const SearchBar = () => {
         items: query === debouncedQuery ? results : [],
         maxVisibleItems: NO_SEARCH_ITEMS_SHOWN,
     });
-
-    useEffect(() => {
-        if (hasMoreResults) setCityName(query);
-    }, [hasMoreResults, query, setCityName]);
 
     const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
         const selectedResult = handleKeyDown(e);
@@ -135,15 +130,6 @@ const SearchBar = () => {
                                 </li>
                             );
                         })}
-                        {hasMoreResults && (
-                            <li
-                                className="cursor-pointer rounded-md px-2 py-1"
-                                onMouseEnter={() => setHighlightedIndex(0)}
-                                onClick={() => setHasManyResults(true)}
-                            >
-                                Show more
-                            </li>
-                        )}
                         {results.length > 0 && (
                             <li className="text-xs text-muted-foreground mt-2">
                                 <span>City data provided by <a className='text-sidebar-primary underline' href='https://www.geoapify.com/'>Geoapify</a>.</span>
