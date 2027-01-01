@@ -1,6 +1,6 @@
 import type { CitiesType, CitiesTypeGrouped } from "@/types";
 
-type GeoapifyResult = {
+export type GeoapifyResult = {
     place_id?: string;
     name?: string;
     city?: string;
@@ -13,10 +13,6 @@ type GeoapifyResult = {
     timezone?: {
         name?: string;
     };
-};
-
-type GeoapifyResponse = {
-    results: GeoapifyResult[];
 };
 
 const normalize = (value: string) => value.trim().toLocaleLowerCase();
@@ -41,47 +37,31 @@ const toCity = (result: GeoapifyResult, countryCode: string): CitiesType | null 
     };
 };
 
-export const searchCities = async (query: string, signal?: AbortSignal): Promise<CitiesTypeGrouped[]> => {
-    const apiKey = import.meta.env.VITE_GEOAPI_KEY;
-
-    const params = new URLSearchParams({
-        text: query,
-        type: "city",
-        format: "json",
-        limit: "20",
-        apiKey,
-    });
-    const response = await fetch(
-        `https://api.geoapify.com/v1/geocode/autocomplete?${params.toString()}`,
-        { signal }
-    );
-    if (!response.ok) throw new Error("Unable to search cities");
-
-    const data = await response.json() as GeoapifyResponse;
-    if (!Array.isArray(data.results)) throw new Error("Invalid city search response");
+export const groupGeoapifyCities = (results: GeoapifyResult[]): CitiesTypeGrouped[] => {
     const groupedCities = new Map<string, CitiesTypeGrouped>();
 
-    data.results.forEach((result) => {
-        const countryCode = result.country_code;
-        if (!countryCode) return;
-        const city = toCity(result, countryCode);
-        if (!city) return;
+    results.forEach((result) => {
+        if (!result.country_code) return;
 
-        const key = `${normalize(city.ascii_name)}|${normalize(city.country_name_en)}`;
+        const city = toCity(result, result.country_code);
+        if (!city) return;
+        const { place_id, ascii_name, country_name_en, state_code } = city;
+
+        const key = `${normalize(ascii_name)}|${normalize(country_name_en)}`;
         const existingCity = groupedCities.get(key);
         if (existingCity) {
-            if (!existingCity.region.includes(city.state_code)) {
-                existingCity.region.push(city.state_code);
+            if (!existingCity.region.includes(state_code)) {
+                existingCity.region.push(state_code);
                 existingCity.cities.push(city);
             }
             return;
         }
 
         groupedCities.set(key, {
-            place_id: city.place_id,
-            ascii_name: city.ascii_name,
-            country_name_en: city.country_name_en,
-            region: [city.state_code],
+            place_id: place_id,
+            ascii_name: ascii_name,
+            country_name_en: country_name_en,
+            region: [state_code],
             cities: [city],
         });
     });
