@@ -7,8 +7,6 @@ import { useSearchCity } from "@/hooks/useSearchCity";
 import { useSearchResultsList } from "@/hooks/useSearchResultsList";
 import { Search, X } from "lucide-react";
 
-const NO_SEARCH_ITEMS_SHOWN = 5;
-
 const SearchBar = () => {
     const [query, setQuery] = useState("");
     const containerRef = useRef<HTMLDivElement>(null);
@@ -24,9 +22,7 @@ const SearchBar = () => {
         handleKeyDown,
         reset,
     } = useSearchResultsList({
-        query,
         items: results ?? [],
-        maxVisibleItems: NO_SEARCH_ITEMS_SHOWN,
     });
 
     const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {

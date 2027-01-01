@@ -13,32 +13,32 @@ export type GeoapifyResult = {
     timezone?: Partial<CityTimezone>;
 };
 
-export const toCity = (result: GeoapifyResult, countryCode: string): CitiesType | null => {
-    const { city, country, lat, lon, name: resultName, place_id, state_code } = result;
-    const name = resultName ?? city;
-    if (!place_id || !name || !country || typeof lat !== "number" || typeof lon !== "number") {
-        return null;
-    }
+const toCity = (result: GeoapifyResult, countryCode: string): CitiesType | null => {
+    const { city, country, lat, lon, name, place_id, state_code, state, timezone } = result;
+    const { abbreviation_DST, abbreviation_STD, name: timezoneName, offset_DST, offset_DST_seconds, offset_STD, offset_STD_seconds } = timezone ?? {};
+    const resultName = name ?? city;
+
+    if (!place_id || !resultName || !country || typeof lat !== "number" || typeof lon !== "number") return null;
 
     const stateCode = state_code?.split("-").pop();
     return {
         place_id,
-        name,
-        ascii_name: name,
+        name: resultName,
+        ascii_name: resultName,
         country_code: countryCode,
         country_name_en: country,
-        state_name: result.state ?? "",
-        state_code: stateCode || result.state || "",
-        coordinates: `${result.lat},${result.lon}`,
-        timezone: result.timezone?.name
+        state_name: state ?? "",
+        state_code: stateCode || state || "",
+        coordinates: `${lat},${lon}`,
+        timezone: timezoneName
             ? {
-                name: result.timezone.name,
-                offset_STD: result.timezone.offset_STD,
-                offset_DST: result.timezone.offset_DST,
-                offset_STD_seconds: result.timezone.offset_STD_seconds,
-                offset_DST_seconds: result.timezone.offset_DST_seconds,
-                abbreviation_STD: result.timezone.abbreviation_STD,
-                abbreviation_DST: result.timezone.abbreviation_DST,
+                name: timezoneName ?? "",
+                offset_STD,
+                offset_DST,
+                offset_STD_seconds,
+                offset_DST_seconds,
+                abbreviation_STD,
+                abbreviation_DST,
             }
             : null,
     };

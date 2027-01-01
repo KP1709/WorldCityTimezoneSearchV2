@@ -1,13 +1,7 @@
 import { useState } from "react";
 import type { CitiesType } from "@/types";
 
-type UseSearchResultsListOptions = {
-    query: string;
-    items: CitiesType[];
-    maxVisibleItems?: number;
-};
-
-export const useSearchResultsList = ({ items }: UseSearchResultsListOptions) => {
+export const useSearchResultsList = ({ items }: { items: CitiesType[]; }) => {
     const [highlightedIndex, setHighlightedIndex] = useState<number | null>(null);
     const [isOpen, setIsOpen] = useState(false);
 
@@ -51,6 +45,6 @@ export const useSearchResultsList = ({ items }: UseSearchResultsListOptions) => 
         setHighlightedIndex,
         setIsOpen,
         handleKeyDown,
-        reset,
+        reset
     };
 };
