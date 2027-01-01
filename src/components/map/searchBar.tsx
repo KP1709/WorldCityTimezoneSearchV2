@@ -26,7 +26,7 @@ const SearchBar = () => {
         reset,
     } = useSearchResultsList({
         query,
-        items: query === debouncedQuery ? results : [],
+        items: results ?? [],
         maxVisibleItems: NO_SEARCH_ITEMS_SHOWN,
     });
 
