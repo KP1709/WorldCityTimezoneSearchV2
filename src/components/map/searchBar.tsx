@@ -64,7 +64,7 @@ const SearchBar = () => {
     }, [setIsOpen]);
 
     return (
-        <div ref={containerRef} className="w-60 absolute max-w-sm z-1 sm:w-full top-2 left-1 rounded-md shadow-md">
+        <div ref={containerRef} className="w-[85%] absolute max-w-sm z-1 md:w-100 top-2 left-1 rounded-md shadow-md">
             <Search aria-hidden="true" className="text-muted-foreground bg-accent pointer-events-none absolute top-1/2 left-3 z-10 size-4 -translate-y-1/2" />
             <Input
                 type="text"
