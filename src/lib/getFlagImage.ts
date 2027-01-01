@@ -1,9 +1,11 @@
 import type { CitiesType } from '../types';
 
-export const getFlagImage = (chosenCity: CitiesType, flagCodesList: Record<string, string>) => {
+export const getFlagImage = (chosenCity: CitiesType, flagCodesList: Record<string, string> | undefined) => {
     const { country_code, state_code } = chosenCity;
 
     const FLAGSIZE = 'h40';
+    if (!flagCodesList) return { flags: { mainFlag: '', secondaryFlag: '' } };
+
     const mainFlagCode = country_code.toLowerCase();
     const secondaryFlagCode = `${country_code.toLowerCase()}-${state_code.toLowerCase()}`;
 

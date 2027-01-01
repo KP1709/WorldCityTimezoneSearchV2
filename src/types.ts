@@ -33,11 +33,4 @@ export type CitiesType = {
     timezone: CityTimezone | null;
 };
 
-export type CitiesTypeGrouped = {
-    place_id: string;
-    ascii_name: string;
-    country_name_en: string;
-    region: string[];
-    cities: CitiesType[];
-};
 

@@ -1,4 +1,4 @@
-import { groupGeoapifyCities, type GeoapifyResult } from "@/lib/getCityListData";
+import { getGeoapifyCities, type GeoapifyResult } from "@/lib/getCityListData";
 import { useQuery } from "@tanstack/react-query";
 
 type UseSearchCityOptions = {
@@ -23,7 +23,7 @@ export const useSearchCity = ({ debouncedQuery }: UseSearchCityOptions) => {
                 text: query,
                 type: "city",
                 format: "json",
-                limit: "20",
+                limit: "5",
                 apiKey,
             });
             const response = await fetch(
@@ -34,7 +34,7 @@ export const useSearchCity = ({ debouncedQuery }: UseSearchCityOptions) => {
 
             const data = await response.json() as GeoapifyResponse;
             if (!Array.isArray(data.results)) throw new Error("Invalid city search response");
-            return groupGeoapifyCities(data.results);
+            return getGeoapifyCities(data.results);
         },
         enabled: hasQuery,
         staleTime: 5 * 60 * 1000,

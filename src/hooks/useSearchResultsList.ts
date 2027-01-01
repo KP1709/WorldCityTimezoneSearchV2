@@ -1,41 +1,36 @@
-import { useMemo, useState } from "react";
-import type { CitiesTypeGrouped } from "@/types";
+import { useState } from "react";
+import type { CitiesType } from "@/types";
 
 type UseSearchResultsListOptions = {
     query: string;
-    items: CitiesTypeGrouped[];
+    items: CitiesType[];
     maxVisibleItems?: number;
 };
 
-export const useSearchResultsList = ({ query, items, maxVisibleItems = 5 }: UseSearchResultsListOptions) => {
+export const useSearchResultsList = ({ items }: UseSearchResultsListOptions) => {
     const [highlightedIndex, setHighlightedIndex] = useState<number | null>(null);
     const [isOpen, setIsOpen] = useState(false);
 
-    const filteredResults = useMemo(() => {
-        if (!query) return [];
-        return items.slice(0, maxVisibleItems);
-    }, [items, maxVisibleItems, query]);
-
     const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-        if (!isOpen || filteredResults.length === 0) return;
+        if (!isOpen || items.length === 0) return;
 
         if (event.key === "ArrowDown") {
             event.preventDefault();
             setHighlightedIndex((prev) =>
-                prev === null || prev === filteredResults.length - 1 ? 0 : prev + 1
+                prev === null || prev === items.length - 1 ? 0 : prev + 1
             );
         }
 
         if (event.key === "ArrowUp") {
             event.preventDefault();
             setHighlightedIndex((prev) =>
-                prev === null || prev === 0 ? filteredResults.length - 1 : prev - 1
+                prev === null || prev === 0 ? items.length - 1 : prev - 1
             );
         }
 
-        if (event.key === "Enter" && highlightedIndex !== null && filteredResults.length > 0) {
+        if (event.key === "Enter" && highlightedIndex !== null && items.length > 0) {
             event.preventDefault();
-            return filteredResults[highlightedIndex];
+            return items[highlightedIndex];
         }
 
         if (event.key === "Escape") {
@@ -51,7 +46,6 @@ export const useSearchResultsList = ({ query, items, maxVisibleItems = 5 }: UseS
     };
 
     return {
-        filteredResults,
         highlightedIndex,
         isOpen,
         setHighlightedIndex,

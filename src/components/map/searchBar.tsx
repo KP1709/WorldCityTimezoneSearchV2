@@ -12,12 +12,11 @@ const NO_SEARCH_ITEMS_SHOWN = 5;
 const SearchBar = () => {
     const [query, setQuery] = useState("");
     const containerRef = useRef<HTMLDivElement>(null);
-    const { setSelectedCity, setSelectedCityGrouped, setHasMultipleCities } = useMapStore();
+    const { setSelectedCity } = useMapStore();
 
     const debouncedQuery = useDebounce(query, 200);
     const { isError, isLoading, results } = useSearchCity({ debouncedQuery });
     const {
-        filteredResults,
         highlightedIndex,
         isOpen,
         setHighlightedIndex,
@@ -54,20 +53,7 @@ const SearchBar = () => {
     const selectItem = (item: (typeof results)[number]) => {
         setQuery(item.ascii_name);
         setIsOpen(false);
-
-        if (item.cities.length === 1) {
-            setSelectedCity(item.cities[0]);
-        }
-        else if (item.cities.length > 1) {
-            setHasMultipleCities(true);
-            setSelectedCityGrouped({
-                place_id: item.place_id,
-                ascii_name: item.ascii_name,
-                country_name_en: item.country_name_en,
-                region: item.region,
-                cities: item.cities,
-            });
-        }
+        setSelectedCity(item);
     };
 
     useEffect(() => {
@@ -113,10 +99,10 @@ const SearchBar = () => {
                     <p>Loading...</p>
                 </Card>
             )}
-            {(isOpen && filteredResults.length > 0 && !isError) && (
+            {(isOpen && results.length > 0 && !isError) && (
                 <Card className="absolute mt-2 w-full h-fit p-2 shadow-lg border-sidebar-primary z-10">
                     <ul className="space-y-1">
-                        {filteredResults.map((city, index) => {
+                        {results.map((city, index) => {
                             if (!city) return null;
                             return (
                                 <li
@@ -126,6 +112,7 @@ const SearchBar = () => {
                                     onClick={() => selectItem(city)}
                                 >
                                     {city.ascii_name} - {""}
+                                    {city.state_name && `${city.state_name}, `}
                                     {city.country_name_en}
                                 </li>
                             );

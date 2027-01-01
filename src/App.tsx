@@ -1,4 +1,3 @@
-import AdditionalLocationsModal from "@/components/modals/additionalLocationsModal";
 import MapComponent from "@/components/map/mapComponent";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
@@ -9,7 +8,6 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <MapComponent />
-      <AdditionalLocationsModal />
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   );

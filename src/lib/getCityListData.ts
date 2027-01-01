@@ -1,4 +1,4 @@
-import type { CitiesType, CitiesTypeGrouped, CityTimezone } from "@/types";
+import type { CitiesType, CityTimezone } from "@/types";
 
 export type GeoapifyResult = {
     place_id?: string;
@@ -13,9 +13,7 @@ export type GeoapifyResult = {
     timezone?: Partial<CityTimezone>;
 };
 
-const normalize = (value: string) => value.trim().toLocaleLowerCase();
-
-const toCity = (result: GeoapifyResult, countryCode: string): CitiesType | null => {
+export const toCity = (result: GeoapifyResult, countryCode: string): CitiesType | null => {
     const { city, country, lat, lon, name: resultName, place_id, state_code } = result;
     const name = resultName ?? city;
     if (!place_id || !name || !country || typeof lat !== "number" || typeof lon !== "number") {
@@ -46,34 +44,9 @@ const toCity = (result: GeoapifyResult, countryCode: string): CitiesType | null 
     };
 };
 
-export const groupGeoapifyCities = (results: GeoapifyResult[]): CitiesTypeGrouped[] => {
-    const groupedCities = new Map<string, CitiesTypeGrouped>();
-
-    results.forEach((result) => {
-        if (!result.country_code) return;
-
+export const getGeoapifyCities = (results: GeoapifyResult[]): CitiesType[] =>
+    results.flatMap((result) => {
+        if (!result.country_code) return [];
         const city = toCity(result, result.country_code);
-        if (!city) return;
-        const { place_id, ascii_name, country_name_en, state_code } = city;
-
-        const key = `${normalize(ascii_name)}|${normalize(country_name_en)}`;
-        const existingCity = groupedCities.get(key);
-        if (existingCity) {
-            if (!existingCity.region.includes(state_code)) {
-                existingCity.region.push(state_code);
-                existingCity.cities.push(city);
-            }
-            return;
-        }
-
-        groupedCities.set(key, {
-            place_id: place_id,
-            ascii_name: ascii_name,
-            country_name_en: country_name_en,
-            region: [state_code],
-            cities: [city],
-        });
+        return city ? [city] : [];
     });
-
-    return [...groupedCities.values()];
-};
