@@ -7,7 +7,7 @@ import { useSearchCity } from "@/hooks/useSearchCity";
 import { useSearchResultsList } from "@/hooks/useSearchResultsList";
 import { Search, X } from "lucide-react";
 
-const NO_SEARCH_ITEMS_SHOWN = 20;
+const NO_SEARCH_ITEMS_SHOWN = 5;
 
 const SearchBar = () => {
     const [query, setQuery] = useState("");
