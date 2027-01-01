@@ -14,7 +14,7 @@ import { X } from "lucide-react";
 const LocationCard = () => {
     const [showCard, setShowCard] = useState(true);
     const { selectedCity } = useMapStore();
-    const flagCodesList = useFlagCodes();
+    const { flagCodesList } = useFlagCodes();
 
     if (!selectedCity) return null;
 

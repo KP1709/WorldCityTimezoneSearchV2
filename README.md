@@ -8,7 +8,7 @@ React / Typescript / pnpm / Luxon / Shadcn / Tailwind CSS / Mapcn / Zustand
 For a while I've been exploring Shadcn and Tailwind and discovered open source libraries built using Shadcn. I found Mapcn which uses MapLibre. After having built the first World City Timezone Search app through pure CSS, React-leaflet and designing components from scratch, I found an opportunity to improve the application and create a second version. Most of the features still exist but with minor changes and improvements.
 
 ## 🛠️ Features
-- Search for world cities through the local GeoNames CSV file
+- Search for world cities through Geoapify's geocoding API
   - Handles region selection as some cities exist with same name and country  
     - E.g. Buffalo - United States 
   - Handles when not all cities are listed in the search all with the same name but are in different countries
@@ -23,7 +23,7 @@ For a while I've been exploring Shadcn and Tailwind and discovered open source l
     - Shows second flag if a region or state does have one
 - Light/Dark mode overlay on map - instant theme switching 
 
-- Originally connected a supabase database where cities would be queried from. For the long term, decided to remove this and use the CSV file given data won't change often. This is imported as a url so it's loaded at runtime. 
+- Originally connected a supabase database where cities would be queried from. Then decided to remove this and use a CSV file with the same data given it won't change often. This was imported as a url so it's loaded at runtime. However moved away from this and utilsed Geoapify API for better maintenance. Discovered the CSV file contained villages as well as cities. 
 
 ## 📚 Resources
 - Luxon - https://moment.github.io/luxon/#/
@@ -36,5 +36,5 @@ For a while I've been exploring Shadcn and Tailwind and discovered open source l
 ## 🪣 APIs / Data
 - Country flags - https://flagpedia.net/download/api
 - Timezone information - https://timezonedb.com/
-- World city data - https://public.opendatasoft.com/explore/?sort=modified&q=Geonames+-+All+Cities
+- World city data - https://www.geoapify.com/geocoding-api/
 

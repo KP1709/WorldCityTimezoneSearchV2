@@ -1,23 +1,19 @@
-import { useState, useEffect } from 'react'
+import { useQuery } from "@tanstack/react-query";
 
 export const useFlagCodes = () => {
-    const [flagCodesList, setFlagCodesList] = useState<Record<string, string>>({})
-
-    useEffect(() => {
-        const fetchCodesList = async () => {
+    const { data: flagCodesList, isError, isLoading, } = useQuery({
+        queryKey: ['flagCodesList'],
+        queryFn: async () => {
             try {
-                const response = await fetch('https://flagcdn.com/en/codes.json')
+                const response = await fetch('https://flagcdn.com/en/codes.json');
                 const flagCodes = await response.json();
-                setFlagCodesList(flagCodes)
-
+                return flagCodes;
             } catch (error) {
-                console.error('Error fetching data:', error)
+                console.error('Error fetching data:', error);
+                throw error;
             }
         }
+    });
 
-        fetchCodesList()
-
-    }, [])
-
-    return flagCodesList
+    return { flagCodesList, isError, isLoading };
 };

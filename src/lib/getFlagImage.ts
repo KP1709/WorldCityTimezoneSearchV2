@@ -1,11 +1,11 @@
 import type { CitiesType } from '../types';
 
 export const getFlagImage = (chosenCity: CitiesType, flagCodesList: Record<string, string>) => {
-    const { country_code, admin1_code } = chosenCity;
+    const { country_code, state_code } = chosenCity;
 
     const FLAGSIZE = 'h40';
     const mainFlagCode = country_code.toLowerCase();
-    const secondaryFlagCode = `${country_code.toLowerCase()}-${admin1_code.toLowerCase()}`;
+    const secondaryFlagCode = `${country_code.toLowerCase()}-${state_code.toLowerCase()}`;
 
     let mainFlag = '';
     let secondaryFlag = '';
@@ -19,7 +19,7 @@ export const getFlagImage = (chosenCity: CitiesType, flagCodesList: Record<strin
     }
 
     // Washington DC flag doesn't actually appear in flag CDN (should be different flag to Washington)
-    if (admin1_code === 'DC') {
+    if (state_code === 'DC') {
         secondaryFlag = `https://flagcdn.com/${FLAGSIZE}/us-wa.png`;
     }
 

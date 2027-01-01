@@ -30,21 +30,21 @@ export type CityMarkerInfo = {
 };
 
 export type CitiesType = {
-    geoname_id: number;
+    place_id: string;
     name: string;
     ascii_name: string;
     country_code: string;
     country_name_en: string;
-    admin1_code: string;
+    state_code: string;
     coordinates: string;
     timezone: string;
 };
 
-// Grouped by admin1_code e.g. [HI, CA, ...] to form region
 export type CitiesTypeGrouped = {
-    geoname_id: number;
+    place_id: string;
     ascii_name: string;
     country_name_en: string;
     region: string[];
+    cities: CitiesType[];
 };
 

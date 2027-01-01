@@ -134,7 +134,7 @@ const MapComponent = () => {
 
                 {selectedCity && latitude !== undefined && longitude !== undefined &&
                     <MapMarker
-                        key={selectedCity.geoname_id}
+                        key={selectedCity.place_id}
                         latitude={latitude}
                         longitude={longitude}
                     >

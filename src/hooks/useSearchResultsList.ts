@@ -1,46 +1,25 @@
-import { useEffect, useMemo, useState } from "react";
-
-export type SearchResultItem = {
-    geoname_id: number;
-    ascii_name: string;
-    country_name_en: string;
-    region: string[];
-};
+import { useMemo, useState } from "react";
+import type { CitiesTypeGrouped } from "@/types";
 
 type UseSearchResultsListOptions = {
     query: string;
-    items: SearchResultItem[];
+    items: CitiesTypeGrouped[];
     maxVisibleItems?: number;
 };
 
 export const useSearchResultsList = ({ query, items, maxVisibleItems = 5 }: UseSearchResultsListOptions) => {
     const [highlightedIndex, setHighlightedIndex] = useState<number | null>(null);
     const [isOpen, setIsOpen] = useState(false);
-    const [isUserTyping, setIsUserTyping] = useState(false);
-
-    const matchingResults = useMemo(() => {
-        if (!query) return [];
-        return items.filter(({ ascii_name }) => ascii_name.toLowerCase() === query.toLowerCase());
-    }, [items, query]);
 
     const filteredResults = useMemo(() => {
         if (!query) return [];
-        return items
-            .filter(({ ascii_name }) => ascii_name?.toLowerCase().startsWith(query.toLowerCase()))
-            .slice(0, maxVisibleItems);
+        return items.slice(0, maxVisibleItems);
     }, [items, maxVisibleItems, query]);
 
-    const hasMoreResults = matchingResults.length > maxVisibleItems;
-
-    useEffect(() => {
-        if (!isUserTyping) return;
-
-        setHighlightedIndex(0);
-        setIsOpen(filteredResults.length > 0);
-    }, [filteredResults, isUserTyping]);
+    const hasMoreResults = items.length > maxVisibleItems;
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-        if (!isOpen) return;
+        if (!isOpen || filteredResults.length === 0) return;
 
         if (event.key === "ArrowDown") {
             event.preventDefault();
@@ -69,7 +48,6 @@ export const useSearchResultsList = ({ query, items, maxVisibleItems = 5 }: UseS
     };
 
     const reset = () => {
-        setIsUserTyping(false);
         setIsOpen(false);
         setHighlightedIndex(null);
     };
@@ -79,10 +57,8 @@ export const useSearchResultsList = ({ query, items, maxVisibleItems = 5 }: UseS
         hasMoreResults,
         highlightedIndex,
         isOpen,
-        isUserTyping,
         setHighlightedIndex,
         setIsOpen,
-        setIsUserTyping,
         handleKeyDown,
         reset,
     };

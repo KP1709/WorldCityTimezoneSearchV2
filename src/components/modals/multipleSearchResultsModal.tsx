@@ -3,29 +3,29 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Button } from "@/components/ui/button";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { useSearchCity } from "@/hooks/useSearchCity";
-import { getSelectedCity } from "@/lib/getCityListData";
 import type { CitiesTypeGrouped } from "@/types";
 import { useState } from "react";
 import RadioButtonCardGroup from "@/components/modals/radioButtonCards";
 
 const MultipleSearchResultsModal = () => {
     const { hasManyResults, setHasManyResults, cityName, setSelectedCity, setHasMultipleCities, setSelectedCityGrouped } = useMapStore();
-    const { results } = useSearchCity({ debouncedQuery: cityName, searchExactCity: true });
+    const { results } = useSearchCity({ debouncedQuery: cityName });
     const [countrySelected, setCountrySelected] = useState<string>("");
 
-    const selectItem = async (item: CitiesTypeGrouped) => {
-        if (item.region.length === 1) {
-            setSelectedCity(await getSelectedCity(item.ascii_name, item.region[0], item.country_name_en));
+    const selectItem = (item: CitiesTypeGrouped) => {
+        if (item.cities.length === 1) {
+            setSelectedCity(item.cities[0]);
             return;
         }
 
-        if (item.region.length > 1) {
+        if (item.cities.length > 1) {
             setHasMultipleCities(true);
             setSelectedCityGrouped({
-                geoname_id: item.geoname_id,
+                place_id: item.place_id,
                 ascii_name: item.ascii_name,
                 country_name_en: item.country_name_en,
-                region: item.region
+                region: item.region,
+                cities: item.cities,
             });
         }
     };
@@ -37,7 +37,7 @@ const MultipleSearchResultsModal = () => {
     };
 
     const options = results.map((item) => ({
-        id: `${item.geoname_id}-${item.country_name_en}`,
+        id: `${item.place_id}-${item.country_name_en}`,
         value: item.country_name_en,
         label: item.country_name_en,
     }));
