@@ -1,55 +1,42 @@
-import { searchCities } from "@/lib/getCityListData";
-import { useEffect, useState } from "react";
+import { getGeoapifyCities, type GeoapifyResult } from "@/lib/getCityListData";
+import { useQuery } from "@tanstack/react-query";
 
 type UseSearchCityOptions = {
     debouncedQuery: string;
-    searchExactCity: boolean;
 };
 
-type SearchResults = Awaited<ReturnType<typeof searchCities>>;
+type GeoapifyResponse = {
+    results: GeoapifyResult[];
+};
 
-export const useSearchCity = ({ debouncedQuery, searchExactCity }: UseSearchCityOptions) => {
-    const [results, setResults] = useState<SearchResults>([]);
-    const [isError, setIsError] = useState<string | null>(null);
-    const [isLoading, setIsLoading] = useState(false);
+export const useSearchCity = ({ debouncedQuery }: UseSearchCityOptions) => {
+    const query = debouncedQuery.trim();
+    const hasQuery = query.length > 0;
 
-    useEffect(() => {
-        let isCurrent = true;
+    const { data: results, isError, isFetching } = useQuery({
+        queryKey: ["searchCities", query],
+        queryFn: async () => {
+            const params = new URLSearchParams({
+                text: query,
+                type: "city",
+                format: "json",
+                limit: "5",
+            });
+            const response = await fetch(`/.netlify/functions/autocomplete?${params.toString()}`);
+            if (!response.ok) throw new Error("Unable to search cities");
 
-        if (debouncedQuery.length === 0) {
-            return () => { isCurrent = false; };
-        }
-
-        const loadResults = async () => {
-            setIsLoading(true);
-
-            try {
-                const nextResults = await searchCities(debouncedQuery, searchExactCity);
-                if (!isCurrent) return;
-
-                setResults(nextResults);
-                setIsError(null);
-            } catch {
-                if (!isCurrent) return;
-
-                setResults([]);
-                setIsError("Unable to get search results");
-            } finally {
-                if (isCurrent) setIsLoading(false);
-            }
-        };
-
-        loadResults();
-
-        return () => { isCurrent = false; };
-    }, [debouncedQuery, searchExactCity]);
-
-    const hasQuery = debouncedQuery.length > 0;
+            const data = await response.json() as GeoapifyResponse;
+            if (!Array.isArray(data.results)) throw new Error("Invalid city search response");
+            return getGeoapifyCities(data.results);
+        },
+        enabled: hasQuery,
+        staleTime: 5 * 60 * 1000,
+    });
 
     return {
-        isError: hasQuery ? isError : null,
-        isLoading: hasQuery && isLoading,
-        results: hasQuery ? results : [],
+        isError: hasQuery && isError ? "Unable to get search results" : null,
+        isLoading: hasQuery && isFetching,
+        results: hasQuery ? results ?? [] : [],
     };
 };
 

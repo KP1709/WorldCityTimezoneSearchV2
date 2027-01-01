@@ -2,25 +2,6 @@ export type latLngType = [number, number];
 
 export type LngLatObj = { lng: number; lat: number; };
 
-
-export type TimeZoneType = {
-    abbreviation: string; //'BST'
-    cityName: string;
-    countryCode: string;
-    countryName: string;
-    dst: string;
-    formatted: string;
-    gmtOffset: number;
-    message: string;
-    nextAbbreviation: string;
-    regionName: string;
-    status: string;
-    timestamp: number;
-    zoneEnd: number;
-    zoneName: string;
-    zoneStart: number;
-};
-
 export type CityMarkerInfo = {
     city: string;
     country: string;
@@ -29,22 +10,33 @@ export type CityMarkerInfo = {
     timezone: string;
 };
 
+export type CityTimezone = {
+    name: string;
+    offset_STD?: string;
+    offset_DST?: string;
+    offset_STD_seconds?: number;
+    offset_DST_seconds?: number;
+    abbreviation_STD?: string;
+    abbreviation_DST?: string;
+};
+
 export type CitiesType = {
-    geoname_id: number;
+    place_id: string;
     name: string;
     ascii_name: string;
     country_code: string;
     country_name_en: string;
-    admin1_code: string;
+    state_name: string;
+    state_code: string;
     coordinates: string;
-    timezone: string;
+    timezone: CityTimezone | null;
 };
 
-// Grouped by admin1_code e.g. [HI, CA, ...] to form region
 export type CitiesTypeGrouped = {
-    geoname_id: number;
+    place_id: string;
     ascii_name: string;
     country_name_en: string;
     region: string[];
+    cities: CitiesType[];
 };
 
