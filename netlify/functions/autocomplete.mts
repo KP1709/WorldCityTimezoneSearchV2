@@ -1,3 +1,7 @@
+import dotenv from "dotenv";
+
+dotenv.config();
+
 const handler = async (request: Request): Promise<Response> => {
     if (request.method !== "GET") {
         return new Response("Method Not Allowed", {

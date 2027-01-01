@@ -19,6 +19,7 @@
     "@tanstack/react-query-devtools": "^5.109.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "dotenv": "^18.0.10",
     "lucide-react": "^0.563.0",
     "luxon": "^3.7.2",
     "maplibre-gl": "^6.15.0",
