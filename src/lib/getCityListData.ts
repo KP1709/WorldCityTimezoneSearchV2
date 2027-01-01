@@ -1,4 +1,4 @@
-import type { CitiesType, CitiesTypeGrouped } from "@/types";
+import type { CitiesType, CitiesTypeGrouped, CityTimezone } from "@/types";
 
 export type GeoapifyResult = {
     place_id?: string;
@@ -10,9 +10,7 @@ export type GeoapifyResult = {
     state?: string;
     lat?: number;
     lon?: number;
-    timezone?: {
-        name?: string;
-    };
+    timezone?: Partial<CityTimezone>;
 };
 
 const normalize = (value: string) => value.trim().toLocaleLowerCase();
@@ -31,9 +29,20 @@ const toCity = (result: GeoapifyResult, countryCode: string): CitiesType | null 
         ascii_name: name,
         country_code: countryCode,
         country_name_en: country,
+        state_name: result.state ?? "",
         state_code: stateCode || result.state || "",
         coordinates: `${result.lat},${result.lon}`,
-        timezone: result.timezone?.name ?? "",
+        timezone: result.timezone?.name
+            ? {
+                name: result.timezone.name,
+                offset_STD: result.timezone.offset_STD,
+                offset_DST: result.timezone.offset_DST,
+                offset_STD_seconds: result.timezone.offset_STD_seconds,
+                offset_DST_seconds: result.timezone.offset_DST_seconds,
+                abbreviation_STD: result.timezone.abbreviation_STD,
+                abbreviation_DST: result.timezone.abbreviation_DST,
+            }
+            : null,
     };
 };
 

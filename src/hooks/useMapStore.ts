@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { CitiesType, CitiesTypeGrouped, TimeZoneType } from '@/types';
+import type { CitiesType, CitiesTypeGrouped } from '@/types';
 
 interface MapStore {
     isRecentre: boolean;
@@ -17,8 +17,6 @@ interface MapStore {
     selectedCityGrouped: CitiesTypeGrouped | null;
     setSelectedCityGrouped: (city: CitiesTypeGrouped | null) => void;
 
-    timezoneCity: TimeZoneType | null;
-    setTimezoneCity: (city: TimeZoneType | null) => void;
 }
 
 const useMapStore = create<MapStore>((set) => ({
@@ -36,9 +34,6 @@ const useMapStore = create<MapStore>((set) => ({
 
     selectedCityGrouped: null,
     setSelectedCityGrouped: (city) => set({ selectedCityGrouped: city }),
-
-    timezoneCity: null,
-    setTimezoneCity: (city) => set({ timezoneCity: city }),
 
 }));
 

@@ -35,6 +35,6 @@ For a while I've been exploring Shadcn and Tailwind and discovered open source l
 
 ## 🪣 APIs / Data
 - Country flags - https://flagpedia.net/download/api
-- Timezone information - https://timezonedb.com/
+- Timezone IDs and local time - provided by Geoapify and formatted with Luxon
 - World city data - https://www.geoapify.com/geocoding-api/
 
