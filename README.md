@@ -20,7 +20,7 @@ For a while I've been exploring Shadcn and Tailwind and discovered open source l
     - Shows second flag if a region or state does have one
 - Light/Dark mode overlay on map - instant theme switching 
 
-Originally connected a supabase database where cities would be queried from. Then decided to remove this and use a CSV file with the same data given it won't change often. This was imported as a url so it's loaded at runtime. However moved away from this and utilsed Geoapify API for better maintenance. Discovered the CSV file contained villages as well as cities. 
+Originally connected a supabase database where cities would be queried from. Then decided to remove this and use a CSV file with the same data given it won't change often. However moved away from this and utilsed Geoapify autocomplete API for better maintenance.
 
 ## ⚙️ Netlify
 To hide Geoapify API key injected into requests, a Netlify function is used. The 'autocomplete' function proxies city searches to Geoapify. A separate script has been added to package.json to run a netlify dev server and inject it.
